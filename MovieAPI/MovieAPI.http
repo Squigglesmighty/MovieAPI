@@ -1,0 +1,15 @@
+@MovieAPI_HostAddress = http://localhost:5116
+
+### Get all movies
+GET {{MovieAPI_HostAddress}}/api/movies
+Accept: application/json
+
+### Get one movie with its published reviews
+GET {{MovieAPI_HostAddress}}/api/movies/1
+Accept: application/json
+
+### Movie that doesn't exist (should return 404)
+GET {{MovieAPI_HostAddress}}/api/movies/9999
+Accept: application/json
+
+###
