@@ -21,7 +21,11 @@ public class MoviesController : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Movie>>> GetAllMovies()
     {
-        var sql = @"SELECT m.*, g.*, a.*
+        var sql = @"SELECT m.*,
+                           (SELECT AVG(CAST(r.Rating AS float))
+                            FROM CriticReview r
+                            WHERE r.MovieId = m.Id AND r.IsPublished = 1) AS AverageScore,
+                           g.*, a.*
                     FROM Movie m
                     INNER JOIN Genre g ON m.GenreId = g.Id
                     INNER JOIN AudienceRating a ON m.AudienceRatingId = a.Id";
@@ -43,7 +47,11 @@ public class MoviesController : ControllerBase
     [HttpGet("{id:int}")]
     public async Task<ActionResult<Movie>> GetMovieById(int id)
     {
-        var movieSql = @"SELECT m.*, g.*, a.*
+        var movieSql = @"SELECT m.*,
+                                (SELECT AVG(CAST(r.Rating AS float))
+                                 FROM CriticReview r
+                                 WHERE r.MovieId = m.Id AND r.IsPublished = 1) AS AverageScore,
+                                g.*, a.*
                          FROM Movie m
                          INNER JOIN Genre g ON m.GenreId = g.Id
                          INNER JOIN AudienceRating a ON m.AudienceRatingId = a.Id

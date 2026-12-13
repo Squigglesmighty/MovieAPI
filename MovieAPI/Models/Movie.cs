@@ -10,6 +10,9 @@ public class Movie
     public int Runtime { get; set; }
     public DateTime ReleaseDate { get; set; }
     public string? ImageUrl { get; set; }
+
+    // average rating of published reviews, null when there are none
+    public double? AverageScore { get; set; }
     public int GenreId { get; set; }
     public int AudienceRatingId { get; set; }
     public Genre? Genre { get; set; }
