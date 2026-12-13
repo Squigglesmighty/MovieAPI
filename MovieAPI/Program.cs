@@ -9,7 +9,7 @@ builder.Services.AddControllers();
 
 // let the React app (Vite dev server) call this API
 builder.Services.AddCors(options => options.AddDefaultPolicy(policy =>
-    policy.WithOrigins("http://localhost:5173").AllowAnyHeader().WithMethods("GET")));
+    policy.WithOrigins((builder.Configuration["AllowedOrigins"] ?? "http://localhost:5173").Split(';')).AllowAnyHeader().WithMethods("GET")));
 
 builder.Services.AddScoped<IDbConnection>(_ =>
     new SqlConnection(builder.Configuration.GetConnectionString("MovieAdminContext")));
